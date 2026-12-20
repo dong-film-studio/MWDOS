@@ -18,3 +18,10 @@ Chat lines are in `js/chat-data.js`. A leading `!` makes a line a flat-TTS donat
 
 ## URL params
 `?noboot` `?nofull` `?nohome` `?open=files,notes`. F11 or tapping the boot screen goes fullscreen. iPhone Safari needs Add to Home Screen.
+
+## Customising (v0.3)
+- **Home tiles:** press **Edit tiles**. Move ◂ ▸, edit ✎ (name, icon, colour), remove ×, or add **+ New tile** (a text Pad or a checklist List). Removed built-in tiles can be restored.
+- **Settings:** theme, accent (including a custom colour), text size, corners, lanes on screen, density, 12/24h clock, your name, reset.
+- **Files and Notes:** create, rename, delete and edit files. Tasks and Lists: edit and delete items.
+- **Maximise:** ⤢ in any lane caption (or `max <app>`). `Esc` restores.
+All of it is saved in the browser, per device.
