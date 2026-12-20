@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MWD chat overlay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#fff}
+#wrap{position:fixed;top:24px;bottom:24px;width:380px;display:flex;flex-direction:column;justify-content:flex-end}
+body.left #wrap{left:24px}body:not(.left) #wrap{right:24px}
+#feed{display:flex;flex-direction:column;gap:6px;overflow:hidden;max-height:100%}
+.cm{background:rgba(20,23,28,.78);padding:8px 12px;border-radius:2px;text-shadow:0 1px 2px #000;word-break:break-word}
+.cm .u{margin-right:8px}
+.cm.tts{border-left:4px solid #E8A33D;background:rgba(20,23,28,.92)}
+.cm.tts .u{display:block;font:500 13px "IBM Plex Mono",monospace;color:#E8A33D;letter-spacing:.1em}
+#hud{position:fixed;left:8px;bottom:8px;font:12px "IBM Plex Mono",monospace;color:#8F98A5;display:none}
+body.ui #hud{display:block}
+</style></head>
+<body><div id="wrap"><div id="feed"></div></div><div id="hud"></div>
+<script src="../js/chat-data.js"></script>
+<script>
+const q=new URLSearchParams(location.search),feed=document.getElementById("feed"),hud=document.getElementById("hud");
+let scene=q.get("scene")||"3",auto=q.get("auto")!=="0",ctl;
+if(q.get("side")==="left")document.body.classList.add("left");if(q.get("ui"))document.body.classList.add("ui");
+const speak=t=>{if(q.get("tts")!=="0"&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=.7;speechSynthesis.speak(u)}};
+function go(s){ctl&&ctl.stop();feed.innerHTML="";scene=String(s);
+ ctl=MWDChat.play(scene,m=>{MWDChat.append(feed,m,14);if(m.tts)speak(m.text)},{speed:+q.get("speed")||1,auto});ctl.start();
+ hud.textContent="scene "+scene+" · "+(MWDChat.titles[scene]||"")+" · auto "+(auto?"on":"off")+" · space=next [ ]=scene a=auto c=clear"}
+addEventListener("keydown",e=>{const O=MWDChat.order,i=O.indexOf(scene);
+ if(e.key===" "||e.key==="ArrowRight")ctl.next();
+ else if(e.key==="]")go(O[(i+1)%O.length]);else if(e.key==="[")go(O[(i+O.length-1)%O.length]);
+ else if(e.key==="a"){auto=!auto;go(scene)}else if(e.key==="c")feed.innerHTML="";
+ else if(e.key==="t"){const m={user:"TTS",text:"Test donation",tts:1};MWDChat.append(feed,m,14);speak(m.text)}});
+go(scene);
+</script></body></html>
