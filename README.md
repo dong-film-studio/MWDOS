@@ -29,3 +29,6 @@ All of it is saved in the browser, per device.
 ## Apps (v0.4)
 ViewHub, Boogle (search), Files, Notes, Tasks, Mail, Calendar, Calculator, Clock, Photos, Spotipy, Weather, Terminal, Messages, Contacts, Camera, Paint, Maps, Faceless News, Discard, MWD Store, Recycle Bin. Calculator, Clock, Paint, Terminal, Files, Notes and Tasks work; the rest are placeholders.
 **OBS Studio** and **Streamlabs** open a "needs to be updated" screen. The update never finishes, and the app stays in the top bar like a taskbar entry. Every tile can be renamed, re-iconed, moved or removed from **Edit tiles**.
+
+## v0.5
+Open lanes are remembered between visits. Apps that error show a message instead of breaking the page. The clock on Home stays live.
